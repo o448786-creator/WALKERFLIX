@@ -1,415 +1,804 @@
-body {
-    font-family: Arial, sans-serif;
-    background-color: black;
-    color: white;
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: black;
-    color: white;
-    margin: 0;
+    background: #000;
+    color: #fff;
     padding-top: 70px;
 }
 
 
-/* ... todo o resto do seu CSS aqui ... */
-
-
-/* ESTA É A MÁGICA PARA FICAR LADO A LADO */
-
-.fileira-principal {
-    display: flex;
-    /* Alinha os itens em linha */
-    overflow-x: auto;
-    /* Ativa o scroll horizontal */
-    gap: 20px;
-    /* Espaço entre os vídeos */
-    padding: 20px 0;
-}
-
-.container {
-    flex: 0 0 300px;
-    /* IMPORTANTE: Não deixa o vídeo encolher e define a largura dele */
-    text-align: center;
-}
-
-video {
-    width: 100%;
-    border: 2px solid #333;
-    border-radius: 8px;
-}
-
-h1 {
-    font-size: 1rem;
-    margin-top: 10px;
-}
-
-.nomesite {
-    width: 100%;
-    text-align: center;
-    font-size: 2rem;
-    padding: 10px 0;
-    border: 5px solid aqua;
-    /* Diminuí um pouco a borda para não ocupar a tela toda */
-    margin-bottom: 20px;
-}
-
-
-/* Deixa a barra de rolagem visível e estilizada */
-
-.fileira-principal::-webkit-scrollbar {
-    height: 8px;
-}
-
-.fileira-principal::-webkit-scrollbar-thumb {
-    background: aqua;
-    border-radius: 10px;
-}
-
-
-/* Deixa o título do filme menor e elegante */
-
-.container h1 {
-    font-size: 14px;
-    /* Tamanho de legenda */
-    text-transform: uppercase;
-    margin-top: 10px;
-    color: #ccc;
-    /* Cinza claro para não cansar a vista */
-    font-weight: bold;
-}
-
-
-/* Suaviza o deslize do scroll (efeito premium) */
-
-.fileira-principal {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 25px;
-    /* Espaço extra para a barra não colar no texto */
-}
-
-
-/* Efeito de destaque ao passar o mouse no vídeo */
-
-.container video:hover {
-    border-color: aqua;
-    /* Combina com a cor do seu site */
-    transform: scale(1.03);
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.banner {
-    width: 100%;
-    height: 400px;
-    /* Altura do banner */
-    background-image: linear-gradient(to top, black, transparent), url('Um Lugar para Recomeçar.jpeg');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: flex-end;
-    /* Coloca o texto na parte de baixo */
-    justify-content: flex-start;
-    text-align: left;
-    margin-bottom: 30px;
-}
-
-.banner-conteudo {
-    padding: 40px;
-    max-width: 600px;
-}
-
-.banner-titulo {
-    font-size: 3rem;
-    margin: 0;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-}
-
-.banner-descricao {
-    font-size: 1.2rem;
-    color: #ccc;
-    margin: 10px 0;
-}
-
-.botao-assistir {
-    background-color: aqua;
-    color: black;
-    border: none;
-    padding: 10px 25px;
-    font-weight: bold;
-    font-size: 1rem;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.botao-assistir:hover {
-    background-color: white;
-    transform: scale(1.05);
-}
-
-
-/* Efeito de destaque ao passar o mouse */
-
-.container:hover {
-    transform: scale(1.1);
-    /* Aumenta um pouco o tamanho */
-    transition: transform 0.4s ease;
-    /* Deixa o movimento suave */
-    z-index: 10;
-    /* Garante que o filme em destaque fique na frente dos outros */
-}
-
-.titulo-categoria {
-    text-align: left;
-    margin-left: 20px;
-    margin-top: 40px;
-    font-size: 22px;
-    color: aqua;
-    /* Cor tema do seu site */
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-
-/* Pequeno ajuste para a fileira não ficar grudada no título */
-
-.fileira-principal {
-    padding-top: 10px;
-}
+/* =========================================
+   MENU
+========================================= */
 
 .menu-fixo {
     position: fixed;
     top: 0;
+    left: 0;
+
     width: 100%;
-    height: 60px;
-    background-color: rgba(0, 0, 0, 0.9);
-    /* Preto com leve transparência */
+    min-height: 60px;
+
+    background: rgba(0, 0, 0, 0.92);
+
+    border-bottom: 1px solid rgba(0, 255, 255, 0.25);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 50px;
+
+    gap: 20px;
+
+    padding: 10px 40px;
+
     z-index: 1000;
-    /* Garante que o menu fique na frente de tudo */
-    box-sizing: border-box;
+
+    backdrop-filter: blur(12px);
 }
+
+
+/* LOGO */
 
 .logo {
     color: aqua;
-    font-weight: bold;
-    font-size: 24px;
-}
-
-.menu-fixo ul {
-    display: flex;
-    list-style: none;
-    gap: 20px;
-}
-
-.menu-fixo ul li a {
-    color: white;
     text-decoration: none;
-    font-size: 16px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 5px aqua,
+        0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+
+/* MENU */
+
+.menu-fixo nav ul {
+    display: flex;
+
+    list-style: none;
+
+    gap: 25px;
+}
+
+.menu-fixo nav a {
+    color: #fff;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
     transition: 0.3s;
 }
 
-.menu-fixo ul li a:hover {
+.menu-fixo nav a:hover {
     color: aqua;
+
+    text-shadow:
+        0 0 10px aqua;
 }
 
 
-/* AJUSTE IMPORTANTE: Como o menu é fixo, ele "cobre" o topo do site. 
-   Adicione este padding no body para empurrar o conteúdo para baixo. */
-
-body {
-    padding-top: 60px;
-}
+/* =========================================
+   BUSCA
+========================================= */
 
 .busca-container {
     display: flex;
+
     align-items: center;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid #444;
-    border-radius: 20px;
-    padding: 5px 15px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid #333;
+
+    border-radius: 30px;
+
+    padding: 6px 12px;
+
     transition: 0.3s;
 }
 
 .busca-container:focus-within {
     border-color: aqua;
-    background: rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 0 12px rgba(0, 255, 255, 0.25);
 }
 
 .busca-container input {
-    background: transparent;
-    border: none;
-    color: white;
-    outline: none;
-    font-size: 14px;
     width: 150px;
-    /* Tamanho da barra */
-    transition: width 0.4s;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    transition: 0.3s;
 }
 
-
-/* Efeito de expandir a barra ao clicar */
+.busca-container input::placeholder {
+    color: #888;
+}
 
 .busca-container input:focus {
-    width: 250px;
+    width: 230px;
 }
 
 .busca-container button {
     background: transparent;
+
     border: none;
+
     color: aqua;
+
     cursor: pointer;
+
     font-size: 16px;
 }
 
-.rodape {
-    background-color: #111;
-    border-top: 2px solid aqua;
-    padding: 40px 20px;
+
+/* =========================================
+   BANNER
+========================================= */
+
+.banner {
+    width: 100%;
+    height: 430px;
+
+    background:
+        linear-gradient(
+            to top,
+            #000 0%,
+            rgba(0, 0, 0, 0.7) 35%,
+            rgba(0, 0, 0, 0.1) 100%
+        );
+
+    background-size: cover;
+
+    background-position: center;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    margin-bottom: 40px;
+
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.banner-conteudo {
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 50px;
+}
+
+.destaque-label {
+    color: aqua;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.banner-titulo {
+    font-size: 48px;
+
+    margin-top: 10px;
+}
+
+#tituloBanner {
+    font-size: 45px;
+
+    margin-top: 10px;
+
+    text-shadow:
+        0 0 15px rgba(0, 255, 255, 0.25);
+}
+
+#descBanner {
+    color: #ccc;
+
+    font-size: 17px;
+
+    line-height: 1.5;
+
+    margin: 12px 0 20px;
+}
+
+
+/* BOTÃO */
+
+.botao-assistir {
+    background: aqua;
+
+    color: #000;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.botao-assistir:hover {
+    background: #fff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+
+/* =========================================
+   CATEGORIAS
+========================================= */
+
+.categoria {
+    margin-bottom: 50px;
+}
+
+.titulo-categoria {
+    margin: 0 20px 10px;
+
+    color: aqua;
+
+    font-size: 22px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+
+/* =========================================
+   FILEIRAS
+========================================= */
+
+.fileira-principal {
+    display: flex;
+
+    overflow-x: auto;
+
+    gap: 20px;
+
+    padding: 15px 20px 25px;
+
+    scroll-behavior: smooth;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.fileira-principal::-webkit-scrollbar {
+    height: 7px;
+}
+
+.fileira-principal::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.fileira-principal::-webkit-scrollbar-thumb {
+    background: aqua;
+
+    border-radius: 20px;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.container {
+    flex: 0 0 300px;
+
     text-align: center;
-    margin-top: 50px;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-8px);
+}
+
+
+/* =========================================
+   VÍDEOS
+========================================= */
+
+.container video {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    object-fit: cover;
+
+    background: #050505;
+
+    border: 1px solid #333;
+
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.container video:hover {
+    border-color: aqua;
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.25);
+}
+
+
+/* =========================================
+   TÍTULO DOS FILMES
+========================================= */
+
+.container h3 {
+    margin-top: 10px;
+
+    color: #ccc;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   SÉRIES
+========================================= */
+
+.serie-card {
+    width: 200px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+.serie-card img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
+
+    border-radius: 9px;
+
+    border: 1px solid #333;
+
+    transition: 0.3s;
+}
+
+.serie-card img:hover {
+    border-color: aqua;
+
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.25);
+}
+
+.serie-card h3 {
+    margin: 10px 0;
+
+    font-size: 14px;
+}
+
+
+/* BOTÃO EPISÓDIOS */
+
+.botao-ep {
+    background: transparent;
+
+    color: aqua;
+
+    border: 1px solid aqua;
+
+    border-radius: 5px;
+
+    padding: 8px 15px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.botao-ep:hover {
+    background: aqua;
+
+    color: #000;
+
+    box-shadow:
+        0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+
+/* =========================================
+   MODAIS
+========================================= */
+
+.modal {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.88);
+
+    z-index: 2000;
+
+    padding: 30px;
+
+    overflow-y: auto;
+}
+
+.modal.aberto {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.modal-conteudo {
+    position: relative;
+
+    width: min(800px, 95%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #0b0b0b;
+
+    border: 1px solid aqua;
+
+    border-radius: 12px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+.modal-conteudo h2 {
+    color: aqua;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+}
+
+
+/* FECHAR */
+
+.fechar {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    background: transparent;
+
+    border: none;
+
+    color: aqua;
+
+    font-size: 32px;
+
+    cursor: pointer;
+}
+
+.fechar:hover {
+    color: #fff;
+}
+
+
+/* =========================================
+   LISTA DE EPISÓDIOS
+========================================= */
+
+.lista-episodios {
+    list-style: none;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.lista-episodios button {
+    background: #111;
+
+    color: #fff;
+
+    border: 1px solid #444;
+
+    border-radius: 5px;
+
+    padding: 9px 15px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.lista-episodios button:hover {
+    background: aqua;
+
+    color: #000;
+
+    border-color: aqua;
+}
+
+
+/* PLAYER */
+
+.player-serie {
+    display: block;
+
+    width: 100%;
+
+    max-height: 500px;
+
+    background: #000;
+
+    border-radius: 8px;
+}
+
+.mensagem-player {
+    min-height: 22px;
+
+    color: #aaa;
+
+    font-size: 13px;
+
+    margin: 10px 0;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   SEM RESULTADOS
+========================================= */
+
+#semResultados {
+    text-align: center;
+
+    color: #888;
+
+    padding: 50px 20px;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+    margin-top: 60px;
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #0a0a0a;
+
+    border-top: 1px solid aqua;
 }
 
 .logo-rodape {
     color: aqua;
+
     font-size: 20px;
+
     font-weight: bold;
+
+    letter-spacing: 2px;
+
     margin-bottom: 10px;
 }
 
 .rodape p {
-    color: #888;
-    font-size: 14px;
+    color: #777;
+
+    font-size: 13px;
+
     margin-bottom: 20px;
 }
 
 .redes-sociais {
     display: flex;
+
     justify-content: center;
-    gap: 20px;
+
+    gap: 25px;
 }
 
 .redes-sociais a {
-    color: white;
+    color: #aaa;
+
     text-decoration: none;
-    font-size: 14px;
+
     transition: 0.3s;
 }
 
 .redes-sociais a:hover {
     color: aqua;
-    text-decoration: underline;
 }
 
 
-/* Fundo escuro atrás do modal */
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    /* Acima do menu fixo */
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.9);
-}
-
-
-/* A caixa branca/preta no meio */
-
-.modal-conteudo {
-    background-color: #111;
-    margin: 10% auto;
-    padding: 30px;
-    border: 2px solid aqua;
-    width: 50%;
-    border-radius: 15px;
-    text-align: center;
-    position: relative;
-}
-
-.botao-fechar {
-    position: absolute;
-    right: 20px;
-    top: 10px;
-    color: aqua;
-    font-size: 30px;
-    cursor: pointer;
-}
-
-#modalTitulo {
-    color: aqua;
-    margin-bottom: 20px;
-}
-
-#modalDescricao {
-    line-height: 1.6;
-    margin-bottom: 20px;
-    color: #ccc;
-}
-
-
-/* --- AJUSTES PARA CELULARES (Telas menores que 768px) --- */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
-    /* 1. Menu: Empilha a logo e os links */
+
+    body {
+        padding-top: 130px;
+    }
+
     .menu-fixo {
         flex-direction: column;
-        height: auto;
+
         padding: 10px;
-    }
-    .menu-fixo ul {
+
         gap: 10px;
-        margin: 10px 0;
     }
-    /* 2. Busca: Deixa a barra de busca 100% na largura do celular */
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-fixo nav ul {
+        gap: 15px;
+    }
+
+    .menu-fixo nav a {
+        font-size: 12px;
+    }
+
     .busca-container {
-        width: 90%;
-        margin-bottom: 10px;
+        width: 95%;
     }
+
     .busca-container input {
         width: 100% !important;
     }
-    /* 3. Banner: Diminui a altura e o texto para não cobrir a tela toda */
+
+
+    /* BANNER */
+
     .banner {
-        height: 300px;
+        height: 330px;
     }
-    .banner-conteudo h2 {
-        font-size: 22px;
+
+    .banner-conteudo {
+        padding: 25px;
     }
-    .banner-desc {
+
+    #tituloBanner {
+        font-size: 30px;
+    }
+
+    #descBanner {
         font-size: 14px;
     }
-    /* 4. Filmes: Diminui o tamanho das capas para caberem melhor */
+
+
+    /* CARDS */
+
     .container {
-        flex: 0 0 200px;
-        /* Capas menores no celular */
+        flex: 0 0 210px;
     }
-    /* 5. Espaço no topo: O menu fixo ficou maior, então empurramos o conteúdo */
-    body {
-        padding-top: 140px;
+
+    .container h3 {
+        font-size: 12px;
     }
-    /* 6. Modal: Faz a janela de detalhes ocupar quase toda a tela do celular */
+
+
+    /* SÉRIES */
+
+    .serie-card {
+        width: 170px;
+    }
+
+
+    /* MODAL */
+
+    .modal {
+        padding: 10px;
+    }
+
     .modal-conteudo {
-        width: 90%;
-        margin: 20% auto;
-        padding: 20px;
+        width: 100%;
+
+        padding: 25px 15px;
+    }
+
+    .lista-episodios {
+        flex-direction: column;
+    }
+
+    .lista-episodios button {
+        width: 100%;
     }
 }
 
 
-.serie-card { width: 200px; cursor: pointer; text-align: center; font-family: sans-serif; }
-.serie-card img { width: 100%; border-radius: 8px; }
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000000b3; }
-.modal-conteudo { background:rgba(0, 0, 0, 0.8); width: 300px; margin: 15% auto; padding: 20px; border-radius: 8px; position: relative; }
-.fechar { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; }
+@media (max-width: 400px) {
+
+    .menu-fixo nav ul {
+        gap: 8px;
+    }
+
+    .menu-fixo nav a {
+        font-size: 11px;
+    }
+
+    .container {
+        flex: 0 0 180px;
+    }
+
+    .serie-card {
+        width: 150px;
+    }
+}
